@@ -127,6 +127,12 @@ html.is-open #imgA{-webkit-mask-size:340% 340%;mask-size:340% 340%;transition:-w
 </div>
 </div>
 
+<audio id="bgm" src="music.mp3" loop preload="auto"></audio>
+<button id="soundBtn" aria-label="השתקת המוזיקה" style="position:fixed; top:14px; right:max(14px, calc(50vw - 226px)); z-index:60; width:44px; height:44px; border-radius:50%; border:1px solid rgba(47,59,44,.25); background:rgba(246,243,238,.85); color:#2f3b2c; cursor:pointer; display:none; align-items:center; justify-content:center; padding:0; -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px)">
+<svg id="icOn" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"></path></svg>
+<svg id="icOff" style="display:none" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5z"></path><path d="M16 9l6 6M22 9l-6 6"></path></svg>
+</button>
+
 <script>
 (function(){
   var st={stage:0,night:false,now:Date.now()},root=document.documentElement,t1;
@@ -151,11 +157,20 @@ html.is-open #imgA{-webkit-mask-size:340% 340%;mask-size:340% 340%;transition:-w
     set('bulbsLit',opened?1:0);
     $('envOverlay').style.display=st.stage<2?'':'none';
     $('cover').style.display=st.stage===0?'block':'none';
+    soundUI();
     var v={days:String(Math.floor(diff/86400000)),hours:pad(Math.floor(diff/3600000)%24),minutes:pad(Math.floor(diff/60000)%60),seconds:pad(Math.floor(diff/1000)%60)};
     document.querySelectorAll('[data-t]').forEach(function(e){e.textContent=v[e.getAttribute('data-t')]});
   }
+  var bgm=$('bgm'),muted=false,fadeT;
+  function soundUI(){$('soundBtn').style.display=st.stage?'flex':'none';$('icOn').style.display=muted?'none':'';$('icOff').style.display=muted?'':'none';$('soundBtn').setAttribute('aria-label',muted?'הפעלת המוזיקה':'השתקת המוזיקה')}
+  function startMusic(){
+    if(muted||!bgm.paused)return;
+    try{bgm.volume=0;var p=bgm.play();if(p&&p.catch)p.catch(function(){});}catch(e){}
+    clearInterval(fadeT);fadeT=setInterval(function(){try{bgm.volume=Math.min(.7,bgm.volume+.035)}catch(e){}if(bgm.volume>=.7)clearInterval(fadeT)},100);
+  }
+  $('soundBtn').addEventListener('click',function(){muted=!muted;if(muted){bgm.pause()}else{startMusic()}soundUI()});
   $('cover').addEventListener('click',function(){
-    if(st.stage)return;st.stage=1;root.classList.add('is-open');$('envOverlay').classList.add('open');render();
+    if(st.stage)return;st.stage=1;startMusic();root.classList.add('is-open');$('envOverlay').classList.add('open');render();
     t1=setTimeout(function(){st.stage=2;render()},6400);
   });
   $('againBtn').addEventListener('click',function(){clearTimeout(t1);st.stage=0;root.classList.remove('is-open');$('envOverlay').classList.remove('open');render();window.scrollTo(0,0)});
