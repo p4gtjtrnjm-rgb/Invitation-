@@ -66,6 +66,16 @@ html.is-open #sketchImg{opacity:1;transition:opacity 3s ease 2.6s}
 #hero{--off:max(0px,calc((100svh - min(100vw,92vh) - 130px)/2*.35));aspect-ratio:auto!important;height:max(calc(min(100vw,92vh) + 130px),calc(100svh - 150px))}#heroBand{top:calc(60px + var(--off))!important;aspect-ratio:1 / 1!important;width:min(100%,92vh)!important;left:50%!important;transform:translateX(-50%)}
 @media (min-width:481px){#page{max-width:none!important}#heroBand{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 7%,#000 82%,transparent 100%),linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%)!important;mask-image:linear-gradient(180deg,transparent 0,#000 7%,#000 82%,transparent 100%),linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%)!important;-webkit-mask-composite:source-in;mask-composite:intersect}}
 #sbar{position:fixed;right:7px;top:22%;height:56%;width:3px;border-radius:3px;background:rgba(143,109,37,.22);z-index:40;opacity:0;pointer-events:none;transition:opacity 1.2s}#sbar i{display:block;width:100%;height:100%;border-radius:3px;background:linear-gradient(#e6cf94,#8f6d25);transform-origin:top;transform:scaleY(0)}html.is-open.sb-on #sbar{opacity:1}
+/* clean envelope */
+#envBox .lt,#envBox svg.eb[aria-hidden] rect{display:none!important}
+#envBox svg.eb:not([viewBox]){display:none!important}
+#envBox .shine{display:none!important}
+#envBox .eb:first-child,#envBox .eb[style*="z-index:4"]{background:#aeb99f!important}
+#envBox .flap>div:first-child{background:#b8c3a8!important}
+#envBox .foil{filter:none!important;-webkit-text-stroke:0!important;background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#b08a3e!important;animation:none!important;font-family:'Cormorant Garamond',serif!important;font-weight:500!important;font-size:min(15cqw,30cqh)!important;letter-spacing:.14em!important;padding:0 0 0 .14em!important;text-shadow:none!important}
+#envBox .foil span{font-style:italic!important;font-weight:400!important;font-size:.7em!important;padding:0 .12em!important}
+#envBox svg.eb[viewBox] path{stroke:rgba(176,138,62,.85)!important;stroke-width:1px!important}
+#envBox svg.eb[viewBox] path+path{display:none}
 </style>
 </head>
 <body>
