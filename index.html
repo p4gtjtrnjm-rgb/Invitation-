@@ -243,7 +243,7 @@ html.is-open #imgA{-webkit-mask-size:340% 340%;mask-size:340% 340%;transition:-w
       var done=false;
       try{(img.getAnimations?img.getAnimations():[]).forEach(function(a){
         var pr=a.transitionProperty||'';
-        if(/mask-size/.test(pr)&&a.effect){var p=a.effect.getComputedTiming().progress;if(p!==null&&p>=.92)done=true}
+        if(/mask-size/.test(pr)&&a.effect){var p=a.effect.getComputedTiming().progress;if(p!==null&&p>=.80)done=true}
       })}catch(e){}
       if(done)paintDone();else paintRaf=requestAnimationFrame(tick);
     })();
