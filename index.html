@@ -63,7 +63,7 @@ html.is-open #sketchImg{opacity:1;transition:opacity 3s ease 2.6s}
 @keyframes clipOff{to{z-index:9;clip-path:polygon(-150% -150%,250% -150%,250% 250%,-150% 250%)}}
 @keyframes cardOut{0%{transform:translateY(0) scale(1);box-shadow:0 6px 20px rgba(40,50,30,.25);animation-timing-function:cubic-bezier(.4,0,.3,1)}40%{transform:translateY(-45%) scale(1);box-shadow:0 10px 26px rgba(40,50,30,.3)}43%{transform:translateY(-45%) scale(1);box-shadow:0 10px 26px rgba(40,50,30,.3);animation-timing-function:cubic-bezier(.5,0,.2,1)}72%,100%{transform:translateY(10.9%) scale(3);box-shadow:0 0 0 rgba(40,50,30,0)}}
 }
-#hero{--off:max(0px,calc((100svh - min(100vw,92vh) - 130px)/2));aspect-ratio:auto!important;height:max(calc(min(100vw,92vh) + 130px),calc(100svh - 150px))}#heroBand{top:calc(90px + var(--off))!important;aspect-ratio:1 / 1!important;width:min(100%,92vh)!important;left:50%!important;transform:translateX(-50%)}
+#hero{--off:max(0px,calc((100svh - min(100vw,92vh) - 130px)/2*.35));aspect-ratio:auto!important;height:max(calc(min(100vw,92vh) + 130px),calc(100svh - 150px))}#heroBand{top:calc(60px + var(--off))!important;aspect-ratio:1 / 1!important;width:min(100%,92vh)!important;left:50%!important;transform:translateX(-50%)}
 @media (min-width:481px){#page{max-width:none!important}#heroBand{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 7%,#000 82%,transparent 100%),linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%)!important;mask-image:linear-gradient(180deg,transparent 0,#000 7%,#000 82%,transparent 100%),linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%)!important;-webkit-mask-composite:source-in;mask-composite:intersect}}
 </style>
 </head>
@@ -81,7 +81,7 @@ html.is-open #sketchImg{opacity:1;transition:opacity 3s ease 2.6s}
 </div>
 
 
-<div id="heroTitle" style="position:absolute; left:0; right:0; top:calc(40px + var(--off)); padding:0 20px; box-sizing:border-box; display:flex; flex-direction:column; align-items:center; gap:6px; text-align:center; color:#2f3b2c; text-shadow:0 0 14px rgba(246,243,238,.9),0 0 4px rgba(246,243,238,.7); opacity:var(--heroOpacity); transform:var(--heroShift); transition:opacity 1.6s ease 1s, transform 1.6s ease 1s">
+<div id="heroTitle" style="position:absolute; left:0; right:0; top:calc(20px + var(--off)); padding:0 20px; box-sizing:border-box; display:flex; flex-direction:column; align-items:center; gap:6px; text-align:center; color:#2f3b2c; text-shadow:0 0 14px rgba(246,243,238,.9),0 0 4px rgba(246,243,238,.7); opacity:var(--heroOpacity); transform:var(--heroShift); transition:opacity 1.6s ease 1s, transform 1.6s ease 1s">
 <div style="font-size:14px; font-weight:400; letter-spacing:.16em">אנחנו מתחתנים</div>
 <div style="display:flex; align-items:baseline; justify-content:center; gap:12px; font-family:'Frank Ruhl Libre',serif; font-weight:300; font-size:clamp(40px,13vw,64px); line-height:1.05"><span>מיה</span><span dir="ltr" class="gold" style="font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:500; font-size:.75em; text-shadow:none">&amp;</span><span>טל</span></div>
 <div dir="ltr" style="font-family:'Frank Ruhl Libre',serif; font-weight:400; font-size:clamp(17px,5vw,22px); letter-spacing:.3em; color:#8f6d25">30.4.2027</div>
