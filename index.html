@@ -245,7 +245,7 @@ html.is-open #sketchImg{opacity:1;transition:opacity 3s ease 2.6s}
       var done=false;
       try{(img.getAnimations?img.getAnimations():[]).forEach(function(a){
         var pr=a.transitionProperty||'';
-        if(/mask-size/.test(pr)&&a.effect){var p=a.effect.getComputedTiming().progress;if(p!==null&&p>=.80)done=true}
+        if(/mask-size/.test(pr)&&a.effect){var p=a.effect.getComputedTiming().progress;if(p!==null&&p>=.65)done=true}
       })}catch(e){}
       if(done)paintDone();else paintRaf=requestAnimationFrame(tick);
     })();
